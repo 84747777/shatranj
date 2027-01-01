@@ -261,8 +261,9 @@ select{
   box-shadow:0 30px 80px -20px #000, inset 0 1px 0 rgba(255,220,160,.2);
   max-width:min(420px, 88vw);
 }
-.end-card h2{margin:0 0 6px; font-size:clamp(24px,5vw,34px); color:#ffe9a8; text-shadow:0 3px 0 #000;}
-.end-card p{margin:0 0 18px; color:#d9c9b0; font-size:14px; line-height:1.7;}
+.end-card h2{margin:0 0 10px; font-size:clamp(26px,6vw,38px); font-weight:900; letter-spacing:.6px;
+  color:#ffe9a8; text-shadow:0 2px 10px rgba(0,0,0,.95), 0 0 34px rgba(240,210,122,.35); line-height:1.25;}
+.end-card p{margin:0 0 18px; color:#e2d3ba; font-size:14.5px; line-height:1.8;}
 .dagger{font-size:44px; line-height:1; margin-bottom:6px; filter:drop-shadow(0 6px 10px #000);}
 
 /* ---------- promotion picker ---------- */
@@ -2666,7 +2667,8 @@ function describeMove(move) {
     if (move.piece === 'r') text = `<b>الرخّة</b> مسكات <b>${victim}</b> ورمّاتها برا الرقعة!`;
     else text = `<b>${name}</b> أكلات <b>${victim}</b> — ورمّاتها برا الرقعة.`;
   } else {
-    text = `<b>${name}</b> مشى من <b>${move.from}</b> ل <b>${move.to}</b>.`;
+    const from = `<bdi dir="ltr">${move.from}</bdi>`, to = `<bdi dir="ltr">${move.to}</bdi>`;
+    text = `<b>${name}</b> مشى من ${from} ل ${to}.`;
   }
 
   if (chess.isCheckmate()) text += ' — <b>كش مات!</b>';
@@ -2738,22 +2740,22 @@ async function endGameAnimation() {
 
   if (chess.isCheckmate()) {
     endIcon.textContent = '🗡️';
-    endTitle.textContent = winner === PLAYER ? 'كش مات — ربحتي!' : 'كش مات — خسرتي';
+    endTitle.textContent = winner === PLAYER ? 'ربحتي اللعبة' : 'خسرتي اللعبة';
     endText.textContent = winner === PLAYER
-      ? 'الملك الأسود طاح وسلّم سيفو. مبروك!'
-      : 'الملك الأبيض طاح وسلّم سيفو. عاود المحاولة.';
+      ? 'كش مات — الملك الأسود طاح وسلّم سيفو. مبروك عليك!'
+      : 'كش مات — الملك الأبيض طاح وسلّم سيفو. عاود المحاولة.';
   } else if (chess.isStalemate()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — ما بقاتش حركة';
-    endText.textContent = 'الملك ما عندو حتى حركة وماشي مكشّش.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'ستايل مات — الملك ما عندو حتى حركة وماشي مكشّش.';
   } else if (chess.isInsufficientMaterial()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — قطع ما كافيينش';
-    endText.textContent = 'ما بقاش معاك اللي يقتل.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'قطع ما كافيينش باش يتقتل الملك.';
   } else if (chess.isThreefoldRepetition()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — تكرار';
-    endText.textContent = 'نفس الوضع تعاود ثلاث مرات.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'نفس الوضع تعاود ثلاث مرات (تكرار).';
   } else {
     endIcon.textContent = '🤝';
     endTitle.textContent = 'تعادل';
