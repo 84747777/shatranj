@@ -261,8 +261,9 @@ select{
   box-shadow:0 30px 80px -20px #000, inset 0 1px 0 rgba(255,220,160,.2);
   max-width:min(420px, 88vw);
 }
-.end-card h2{margin:0 0 6px; font-size:clamp(24px,5vw,34px); color:#ffe9a8; text-shadow:0 3px 0 #000;}
-.end-card p{margin:0 0 18px; color:#d9c9b0; font-size:14px; line-height:1.7;}
+.end-card h2{margin:0 0 10px; font-size:clamp(26px,6vw,38px); font-weight:900; letter-spacing:.6px;
+  color:#ffe9a8; text-shadow:0 2px 10px rgba(0,0,0,.95), 0 0 34px rgba(240,210,122,.35); line-height:1.25;}
+.end-card p{margin:0 0 18px; color:#e2d3ba; font-size:14.5px; line-height:1.8;}
 .dagger{font-size:44px; line-height:1; margin-bottom:6px; filter:drop-shadow(0 6px 10px #000);}
 
 /* ---------- promotion picker ---------- */
@@ -2346,12 +2347,11 @@ function pieceSVG(type, color) {
   }
 
   if (type === 'n') {
-    body = `<path d="M40,111 C39,99 42,89 50,82 L55,82 C60,89 63,99 62,111 Z" fill="${fill}"/>
+    body = `<path d="M39,111 C38,98 42,88 50,82 L55,82 C61,89 64,99 63,111 Z" fill="${fill}"/>
       <ellipse cx="51" cy="81" rx="11.5" ry="3.6" fill="${fill}"/>`;
-    head = `<path d="M42,84 C40,72 43,61 51,54 C44,50 39,42 39,33 C39,22 45,12 54,7 L53,20 C45,25 41,33 42,41 C43,49 49,54 57,57 C64,60 69,67 70,75 C71,83 67,90 60,94 C55,97 52,102 53,108 C53,110 54,111 55,111 L46,111 C42,102 41,93 42,84 Z" fill="${fill}"/>
-      <path d="M54,7 L52,-1 L61,6 Z" fill="${fill}"/>
-      <circle cx="56" cy="26" r="2.3" fill="${dark}"/>
-      <path d="M66,66 C69,70 69,76 66,80" fill="none" stroke="${dark}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>`;
+    head = `<path d="M38,111 C37,97 41,86 50,80 C43,76 38,68 38,60 C38,49 45,39 54,35 L52,23 C51,15 58,11 64,17 C71,24 75,35 75,47 L75,57 L66,58 L70,64 C64,72 58,80 55,89 C53,97 54,104 56,111 Z" fill="${fill}"/>
+      <circle cx="59" cy="27" r="2.4" fill="${dark}"/>
+      <path d="M62,70 C66,74 67,79 65,83" fill="none" stroke="${dark}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>`;
   }
 
   if (type === 'b') {
@@ -2739,22 +2739,22 @@ async function endGameAnimation() {
 
   if (chess.isCheckmate()) {
     endIcon.textContent = '🗡️';
-    endTitle.textContent = winner === PLAYER ? 'كش مات — ربحتي!' : 'كش مات — خسرتي';
+    endTitle.textContent = winner === PLAYER ? 'ربحتي اللعبة' : 'خسرتي اللعبة';
     endText.textContent = winner === PLAYER
-      ? 'الملك الأسود طاح وسلّم سيفو. مبروك!'
-      : 'الملك الأبيض طاح وسلّم سيفو. عاود المحاولة.';
+      ? 'كش مات — الملك الأسود طاح وسلّم سيفو. مبروك عليك!'
+      : 'كش مات — الملك الأبيض طاح وسلّم سيفو. عاود المحاولة.';
   } else if (chess.isStalemate()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — ما بقاتش حركة';
-    endText.textContent = 'الملك ما عندو حتى حركة وماشي مكشّش.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'ستايل مات — الملك ما عندو حتى حركة وماشي مكشّش.';
   } else if (chess.isInsufficientMaterial()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — قطع ما كافيينش';
-    endText.textContent = 'ما بقاش معاك اللي يقتل.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'قطع ما كافيينش باش يتقتل الملك.';
   } else if (chess.isThreefoldRepetition()) {
     endIcon.textContent = '🤝';
-    endTitle.textContent = 'تعادل — تكرار';
-    endText.textContent = 'نفس الوضع تعاود ثلاث مرات.';
+    endTitle.textContent = 'تعادل';
+    endText.textContent = 'نفس الوضع تعاود ثلاث مرات (تكرار).';
   } else {
     endIcon.textContent = '🤝';
     endTitle.textContent = 'تعادل';
